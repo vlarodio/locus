@@ -1,16 +1,48 @@
 FROM node:22-bookworm-slim
 
 ARG OPENCODE_VERSION=1.19.3
+ARG TYPST_VERSION=0.15.1
+ARG PDFCPU_VERSION=0.16.4
 
 ENV DEBIAN_FRONTEND=noninteractive \
     LANG=C.UTF-8
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
-      ca-certificates curl git ripgrep tmux \
+      ca-certificates curl git jq ripgrep tmux xz-utils \
       poppler-utils qpdf pandoc \
-      tesseract-ocr tesseract-ocr-eng tesseract-ocr-rus \
+      tesseract-ocr tesseract-ocr-eng tesseract-ocr-rus tesseract-ocr-osd \
+      ghostscript python3 weasyprint ocrmypdf img2pdf imagemagick \
+      pdfgrep libimage-exiftool-perl unpaper pngquant \
+      fonts-dejavu-core fonts-liberation fonts-urw-base35 \
+      python3-pypdf python3-pikepdf python3-fitz python3-reportlab \
+      unzip zip file less sqlite3 wget openssl build-essential \
  && rm -rf /var/lib/apt/lists/*
+
+RUN set -eux; \
+    arch="$(dpkg --print-architecture)"; \
+    case "$arch" in \
+      amd64) typst_arch=x86_64 ;; \
+      arm64) typst_arch=aarch64 ;; \
+      *) echo "unsupported architecture: $arch" >&2; exit 1 ;; \
+    esac; \
+    curl -fsSL "https://github.com/typst/typst/releases/download/v${TYPST_VERSION}/typst-${typst_arch}-unknown-linux-musl.tar.xz" -o /tmp/typst.tar.xz; \
+    tar -xJf /tmp/typst.tar.xz -C /tmp; \
+    install -m 0755 "/tmp/typst-${typst_arch}-unknown-linux-musl/typst" /usr/local/bin/typst; \
+    rm -rf /tmp/typst*
+
+RUN set -eux; \
+    arch="$(dpkg --print-architecture)"; \
+    case "$arch" in \
+      amd64) pdfcpu_arch=x86_64 ;; \
+      arm64) pdfcpu_arch=arm64 ;; \
+      *) echo "unsupported architecture: $arch" >&2; exit 1 ;; \
+    esac; \
+    curl -fsSL "https://github.com/pdfcpu/pdfcpu/releases/download/v${PDFCPU_VERSION}/pdfcpu_${PDFCPU_VERSION}_Linux_${pdfcpu_arch}.tar.xz" -o /tmp/pdfcpu.tar.xz; \
+    mkdir -p /tmp/pdfcpu; \
+    tar -xJf /tmp/pdfcpu.tar.xz -C /tmp/pdfcpu; \
+    install -m 0755 "$(find /tmp/pdfcpu -type f -name pdfcpu | head -n1)" /usr/local/bin/pdfcpu; \
+    rm -rf /tmp/pdfcpu*
 
 RUN npm install --global "opencode-ai@${OPENCODE_VERSION}" \
  && npm cache clean --force
@@ -28,6 +60,7 @@ RUN set -eux; \
     chmod 0777 /home/locus /home/locus/.config /home/locus/.config/opencode /home/locus/.local /home/locus/.local/share /home/locus/.local/state /home/locus/.cache
 
 COPY opencode.json /etc/locus/opencode.json
+COPY TOOLS.md /etc/locus/TOOLS.md
 RUN cp /etc/locus/opencode.json /home/locus/.config/opencode/opencode.json \
  && chown locus:locus /home/locus/.config/opencode/opencode.json \
  && chmod 0644 /home/locus/.config/opencode/opencode.json

@@ -49,16 +49,21 @@ make umount DIR=~/src/foo
 
 ## Документы
 
-Инструменты для PDF и DOCX: `poppler-utils` (`pdftotext`, `pdfinfo`, `pdftoppm`), `qpdf`, `pandoc` и `tesseract-ocr` (`rus+eng`).
+Инструменты для документов: `poppler-utils` (`pdftotext`, `pdfinfo`, `pdftoppm`), `qpdf`, `pdfcpu`, `pandoc`, `tesseract-ocr` (`rus+eng`, OSD), `typst`, `weasyprint`, `ocrmypdf`, `img2pdf`, `ghostscript`, `imagemagick`, `pdfgrep`, `exiftool`, `unpaper`, `pngquant`, шрифты (`DejaVu`, `Liberation`, `URW base35`) и Python-библиотеки (`pypdf`, `pikepdf`, `PyMuPDF`, `reportlab`).
 
 ```bash
 pdftotext -layout file.pdf -              # PDF -> текст
 pandoc notes.md -o notes.docx             # Markdown -> DOCX
+typst compile notes.typ notes.pdf         # Typst -> PDF
 pdftoppm -png -r 300 scan.pdf /tmp/page   # скан -> картинки для OCR
 tesseract /tmp/page-1.png stdout -l rus+eng
+ocrmypdf -l rus+eng scan.pdf out.pdf      # OCR -> PDF с текстом
+img2pdf page-1.png -o page.pdf            # картинки -> PDF
+gs -sDEVICE=pdfwrite -o small.pdf big.pdf # сжатие PDF
+convert in.png -resize 50% out.png        # изменение размера картинки
 ```
 
-`pandoc` создаёт DOCX, но не PDF (нет LaTeX).
+`pandoc` создаёт DOCX, а с `weasyprint` — PDF (LaTeX нет). Полный список инструментов лежит в `TOOLS.md` и подмешивается в каждую сессию через `instructions`.
 
 ## Изоляция и ограничения
 

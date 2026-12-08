@@ -49,16 +49,21 @@ The directory is mounted inside the sandbox as `/mounts/<directory name>`. `make
 
 ## Documents
 
-PDF and DOCX tools: `poppler-utils` (`pdftotext`, `pdfinfo`, `pdftoppm`), `qpdf`, `pandoc`, and `tesseract-ocr` (`rus+eng`).
+Document tools: `poppler-utils` (`pdftotext`, `pdfinfo`, `pdftoppm`), `qpdf`, `pdfcpu`, `pandoc`, `tesseract-ocr` (`rus+eng`, OSD), `typst`, `weasyprint`, `ocrmypdf`, `img2pdf`, `ghostscript`, `imagemagick`, `pdfgrep`, `exiftool`, `unpaper`, `pngquant`, fonts (`DejaVu`, `Liberation`, `URW base35`), and Python libs (`pypdf`, `pikepdf`, `PyMuPDF`, `reportlab`).
 
 ```bash
 pdftotext -layout file.pdf -              # PDF -> text
 pandoc notes.md -o notes.docx             # Markdown -> DOCX
+typst compile notes.typ notes.pdf         # Typst -> PDF
 pdftoppm -png -r 300 scan.pdf /tmp/page   # scan -> images for OCR
 tesseract /tmp/page-1.png stdout -l rus+eng
+ocrmypdf -l rus+eng scan.pdf out.pdf      # OCR -> searchable PDF
+img2pdf page-1.png -o page.pdf            # images -> PDF
+gs -sDEVICE=pdfwrite -o small.pdf big.pdf # compress PDF
+convert in.png -resize 50% out.png        # image resize
 ```
 
-`pandoc` writes DOCX, not PDF (no LaTeX).
+`pandoc` writes DOCX and, with `weasyprint`, PDF (no LaTeX). The full tool list lives in `TOOLS.md` and is injected into every session via `instructions`.
 
 ## Isolation and limitations
 
