@@ -29,7 +29,8 @@ locus_protected_path() {
 
 BUILD_HASH="$(
   {
-    sha256sum Dockerfile entrypoint.sh tmux.conf bashrc opencode.json TOOLS.md
+    sha256sum Dockerfile entrypoint.sh tmux.conf bashrc opencode.json TOOLS.md AGENTS.md
+    find skills -type f -print0 | sort -z | xargs -0 sha256sum
     printf '%s\n' "${LOCUS_UID}:${LOCUS_GID}"
   } | sha256sum | cut -d' ' -f1
 )"

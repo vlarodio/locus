@@ -1,0 +1,11 @@
+# Sandbox agent guidance
+
+Choose skills by the task, not by habit. Each skill is advertised through its own `description`; this file only sets precedence when several skills could apply.
+
+- Learning, studying, guided practice, or explanations meant to be retained: use `concept-coach`.
+- Code work: align on the plan with `grilling`, design modules with `codebase-design`, review changes with `code-review`, and research docs/facts with `research`.
+- `improve-codebase-architecture` is user-invoked: never start it on your own initiative. Use it only when the user explicitly asks for an architecture survey.
+- When skills overlap, say which one you are using and why. Do not silently blend two skills.
+- Prefer a skill over an improvised workflow.
+
+Keep this file short. It applies to every session in the sandbox.

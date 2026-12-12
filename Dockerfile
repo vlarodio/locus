@@ -61,6 +61,8 @@ RUN set -eux; \
 
 COPY opencode.json /etc/locus/opencode.json
 COPY TOOLS.md /etc/locus/TOOLS.md
+COPY AGENTS.md /etc/locus/AGENTS.md
+COPY skills /opt/locus/skills
 RUN cp /etc/locus/opencode.json /home/locus/.config/opencode/opencode.json \
  && chown locus:locus /home/locus/.config/opencode/opencode.json \
  && chmod 0644 /home/locus/.config/opencode/opencode.json

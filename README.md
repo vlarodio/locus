@@ -65,6 +65,10 @@ convert in.png -resize 50% out.png        # image resize
 
 `pandoc` writes DOCX and, with `weasyprint`, PDF (no LaTeX). The full tool list lives in `TOOLS.md` and is injected into every session via `instructions`.
 
+## Skills
+
+Skills live in `skills/` and are baked into the image (`/opt/locus/skills`); `/etc/locus/AGENTS.md` sets precedence. Add one as `skills/<id>/SKILL.md` — the image rebuilds on change.
+
 ## Isolation and limitations
 
 What is not mounted into the container:

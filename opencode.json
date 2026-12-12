@@ -1,8 +1,10 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "autoupdate": false,
-  "instructions": ["/etc/locus/TOOLS.md"],
+  "instructions": ["/etc/locus/TOOLS.md", "/etc/locus/AGENTS.md"],
+  "skills": ["/opt/locus/skills"],
   "permission": {
+    "skill": "allow",
     "read": {
       "*": "allow",
       "*.env": "ask",
