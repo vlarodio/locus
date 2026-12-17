@@ -1,6 +1,6 @@
 FROM node:22-bookworm-slim
 
-ARG OPENCODE_VERSION=1.19.3
+ARG OPENCODE_VERSION=2.6.0
 ARG TYPST_VERSION=0.15.1
 ARG PDFCPU_VERSION=0.16.4
 
@@ -44,7 +44,7 @@ RUN set -eux; \
     install -m 0755 "$(find /tmp/pdfcpu -type f -name pdfcpu | head -n1)" /usr/local/bin/pdfcpu; \
     rm -rf /tmp/pdfcpu*
 
-RUN npm install --global "opencode-ai@${OPENCODE_VERSION}" \
+RUN npm install --global "@opencode/cli@${OPENCODE_VERSION}" \
  && npm cache clean --force
 
 ARG LOCUS_UID=1000
