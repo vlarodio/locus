@@ -4,7 +4,11 @@ set -euo pipefail
 export HOME="${HOME:-/home/locus}"
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
-export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
+# Keep state container-local: OpenCode registers its background service (PID and
+# loopback URL) in $XDG_STATE_HOME, which is only valid inside this container.
+# Sharing it through the /home/locus volume makes parallel containers replace
+# each other's registration and reconnect in a loop.
+export XDG_STATE_HOME="/tmp/locus-state"
 export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
 export BUN_TMPDIR="${BUN_TMPDIR:-$XDG_CACHE_HOME/opencode/tmp}"
 export LOCUS_DATA_VOLUME="${LOCUS_DATA_VOLUME:-locus-data}"

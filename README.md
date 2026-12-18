@@ -33,6 +33,7 @@ Different sandbox clones get different names and do not conflict. Each clone has
 
 - `/mounts` is the directory where host directories appear. Each `make mount DIR=...` is mounted at `/mounts/<directory name>`. `make run` starts tmux in `/mounts`.
 - `/home/locus` is a separate Docker volume. It contains authorization, sessions, cache, and shell history.
+- OpenCode's state directory (`XDG_STATE_HOME`) is container-local in `/tmp`, so each parallel sandbox container runs its own background service. Sessions and authorization are still shared through the volume.
 - The container's root filesystem is read-only. Writing is allowed to the mounted directories, `/tmp`, and the `/home/locus` volume.
 - The container runs as the current user's UID/GID, not as root.
 - The image is rebuilt when `Dockerfile`, `entrypoint.sh`, `tmux.conf`, `bashrc`, or UID/GID change.
