@@ -17,13 +17,18 @@ The root filesystem is read-only: write only to `/mounts`, `/tmp`, and `/home/lo
 
 ## Python
 
-- `pypdf`, `pikepdf`, `fitz` (PyMuPDF), `reportlab`.
+- `python3`, `venv`, `pip`, `uv`, `uvx`; `pypdf`, `pikepdf`, `fitz` (PyMuPDF), `reportlab`.
 
 ## Base
 
 - `git`, `curl`, `wget`, `jq`, `ripgrep` (`rg`), `tmux`, `node`, `npm`, `opencode`.
-- `unzip`, `zip`, `file`, `less`, `sqlite3`, `openssl`, `build-essential` (gcc/g++/make).
+- `unzip`, `zip`, `file`, `less`, `sqlite3`, `openssl`, `build-essential` (gcc/g++/make), `cmake`, `pkg-config`, `ninja-build`, `postgresql`.
 - Fonts: DejaVu, Liberation, URW base35.
+
+## Tests
+
+- `uv`/`pip` for project deps; `pytest` installed per project.
+- `initdb`, `pg_ctl`, `createdb`, `psql` for local PostgreSQL.
 
 ## Limits
 

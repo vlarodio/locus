@@ -3,6 +3,7 @@ FROM node:22-bookworm-slim
 ARG OPENCODE_VERSION=2.6.0
 ARG TYPST_VERSION=0.15.1
 ARG PDFCPU_VERSION=0.16.4
+ARG UV_VERSION=0.14.0
 
 ENV DEBIAN_FRONTEND=noninteractive \
     LANG=C.UTF-8
@@ -16,6 +17,8 @@ RUN apt-get update \
       pdfgrep libimage-exiftool-perl unpaper pngquant \
       fonts-dejavu-core fonts-liberation fonts-urw-base35 \
       python3-pypdf python3-pikepdf python3-fitz python3-reportlab \
+      python3-pip python3-venv cmake pkg-config ninja-build \
+      postgresql postgresql-client \
       unzip zip file less sqlite3 wget openssl build-essential \
  && rm -rf /var/lib/apt/lists/*
 
@@ -43,6 +46,19 @@ RUN set -eux; \
     tar -xJf /tmp/pdfcpu.tar.xz -C /tmp/pdfcpu; \
     install -m 0755 "$(find /tmp/pdfcpu -type f -name pdfcpu | head -n1)" /usr/local/bin/pdfcpu; \
     rm -rf /tmp/pdfcpu*
+
+RUN set -eux; \
+    arch="$(dpkg --print-architecture)"; \
+    case "$arch" in \
+      amd64) uv_arch=x86_64 ;; \
+      arm64) uv_arch=aarch64 ;; \
+      *) echo "unsupported architecture: $arch" >&2; exit 1 ;; \
+    esac; \
+    curl -fsSL "https://github.com/astral-sh/uv/releases/download/${UV_VERSION}/uv-${uv_arch}-unknown-linux-gnu.tar.gz" -o /tmp/uv.tar.gz; \
+    tar -xzf /tmp/uv.tar.gz -C /tmp; \
+    install -m 0755 "/tmp/uv-${uv_arch}-unknown-linux-gnu/uv" /usr/local/bin/uv; \
+    install -m 0755 "/tmp/uv-${uv_arch}-unknown-linux-gnu/uvx" /usr/local/bin/uvx; \
+    rm -rf /tmp/uv*
 
 RUN npm install --global "@opencode/cli@${OPENCODE_VERSION}" \
  && npm cache clean --force
@@ -79,6 +95,7 @@ ARG BUILD_HASH=dev
 LABEL org.locus.build-hash="${BUILD_HASH}"
 
 ENV HOME=/home/locus \
+    PATH="/usr/lib/postgresql/15/bin:${PATH}" \
     XDG_CONFIG_HOME=/home/locus/.config \
     XDG_DATA_HOME=/home/locus/.local/share \
     XDG_STATE_HOME=/home/locus/.local/state \
